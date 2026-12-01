@@ -3,7 +3,13 @@
    <script src="https://achituc.github.io/Quiz-Test/quiz.js" data-quiz="2026-11-23"></script> */
 (function(){
 var me=document.currentScript;
+if(!me){
+  /* Some speed plugins load scripts in a way that hides which script is running, so look for it. */
+  var found=document.querySelectorAll('script[data-quiz][src*="quiz.js"]');
+  for(var f=0;f<found.length;f++){if(!found[f].getAttribute("data-btq-done")){me=found[f];break;}}
+}
 if(!me){return;}
+me.setAttribute("data-btq-done","1");
 var name=me.getAttribute("data-quiz")||"";
 var base=me.src.replace(/[^\/]*$/,"");
 var host=document.createElement("div");
