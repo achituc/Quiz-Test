@@ -1,0 +1,107 @@
+<!-- THE BRUSSELS TIMES WEEKLY QUIZ. Paste this whole file into a "Custom HTML" block in a WordPress post. -->
+<!-- Each week, edit ONLY the lines between the two backticks near the top of the script (marked EDIT EACH WEEK). -->
+<div id="btq-quiz"></div>
+<p class="btq-credit">The EU questions in this quiz are based on <em>The ABC of EU Law</em> (Publications Office of the European Union, March 2023), available at <a href="https://op.europa.eu/webpub/com/abc-of-eu-law/en/" target="_blank" rel="noopener">op.europa.eu</a>. © European Union, reused under the <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0</a> licence. Questions and explanations have been newly written and adapted by The Brussels Times. The European Union has not reviewed or endorsed this quiz.</p>
+<style>
+#btq-quiz{--r:#c8102e;max-width:640px;margin:1.5em auto;font-family:inherit;line-height:1.45;color:inherit}
+#btq-quiz *{box-sizing:border-box}
+#btq-quiz .btq-card{border:1px solid rgba(127,127,127,.35);border-radius:14px;padding:20px;background:rgba(127,127,127,.06)}
+#btq-quiz .btq-dots{display:flex;gap:5px;margin-bottom:14px}
+#btq-quiz .btq-dots i{flex:1;height:6px;border-radius:3px;background:rgba(127,127,127,.3)}
+#btq-quiz .btq-dots i.on{background:var(--r)}
+#btq-quiz .btq-dots i.ok{background:#1e8e4e}
+#btq-quiz .btq-dots i.no{background:#c8102e}
+#btq-quiz .btq-slot{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--r);margin-bottom:6px}
+#btq-quiz .btq-chip{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;border-radius:20px;padding:4px 9px;margin-bottom:10px;opacity:.75}
+#btq-quiz .btq-q{font-size:21px;font-weight:700;line-height:1.3;margin:0 0 16px}
+#btq-quiz .btq-opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:rgba(127,127,127,.08);border:2px solid rgba(127,127,127,.35);border-radius:10px;padding:12px 14px;margin:0 0 10px;cursor:pointer}
+#btq-quiz .btq-opt:hover:not(:disabled){border-color:var(--r)}
+#btq-quiz .btq-opt:disabled{cursor:default;opacity:1}
+#btq-quiz .btq-opt.ok{border-color:#1e8e4e;background:rgba(30,142,78,.18)}
+#btq-quiz .btq-opt.no{border-color:#c8102e;background:rgba(200,16,46,.14)}
+#btq-quiz .btq-fun{margin:12px 0 0;padding:12px;border-left:4px solid var(--r);background:rgba(127,127,127,.08);border-radius:4px;font-size:15px}
+#btq-quiz .btq-src{margin:8px 0 0;font-size:14px}
+#btq-quiz .btq-src a,#btq-quiz .btq-more a{color:var(--r);font-weight:700;text-decoration:none}
+#btq-quiz .btq-btn{display:block;width:100%;text-align:center;font:inherit;font-weight:700;background:var(--r);color:#fff;border:0;border-radius:10px;padding:13px 20px;margin-top:14px;cursor:pointer;text-decoration:none}
+#btq-quiz .btq-btn.alt{background:transparent;color:inherit;border:2px solid rgba(127,127,127,.4)}
+#btq-quiz .btq-score{font-size:60px;font-weight:800;line-height:1;text-align:center;margin:4px 0}
+#btq-quiz .btq-sq{font-size:26px;text-align:center;letter-spacing:3px}
+#btq-quiz .btq-verdict{font-size:22px;font-weight:700;text-align:center;margin:10px 0 14px}
+#btq-quiz .btq-row{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(127,127,127,.3);font-size:15px}
+#btq-quiz .btq-more{margin-top:16px;padding-top:10px;border-top:1px solid rgba(127,127,127,.3)}
+#btq-quiz .btq-more a{display:block;margin:8px 0;font-size:15px}
+#btq-quiz .btq-toast{text-align:center;color:#1e8e4e;font-size:14px;min-height:20px;margin-top:8px}
+.btq-credit{max-width:640px;margin:0 auto 1.5em;font-size:13px;opacity:.75}
+</style>
+<script>
+(function(){
+var root=document.getElementById("btq-quiz");
+if(!root){return;}
+/* ===== EDIT EACH WEEK: one question per line, parts separated by the | character =====
+   CATEGORY | Question | Option A ; Option B ; Option C ; Option D | Correct letter | Answer explanation | Link headline | Link URL
+   Link headline and Link URL are optional: leave them empty for no link. Lines starting with # are ignored.
+   Do not use the | character or backticks inside the text. Keep the same category names. */
+var DATA=`
+Local life | Which cartoonist, born in Etterbeek, created Tintin? | Peyo ; Hergé ; Morris ; Franquin | B | Georges Remi, known as Hergé, was born in Etterbeek in 1907. | |
+This week in Brussels | The national strike on 23 November was which one against this government’s austerity measures? | The 5th ; The 8th ; The 11th ; The 20th | C | Belgium’s travel sector described it as the ‘11th strike in 11 months’, with airports brought to a standstill. | National strike: No flights at Belgian airports, only two metro lines running in Brussels | https://www.brusselstimes.com/belgium/2416819/national-strike-no-flights-at-belgian-airports-only-two-metro-lines-running-in-brussels-tbtb/
+The bubble | Robert Schuman’s 1950 plan pooled which two industries, in the hope of making war ‘materially impossible’? | Oil and gas ; Coal and steel ; Farming and fishing ; Railways and shipping | B | The pooling created the European Coal and Steel Community, the first building block of today’s EU. | |
+Local life | Which Brussels teacher did Charlotte Brontë fall for, inspiring her novels The Professor and Villette? | Victor Hugo ; Constantin Heger ; Paul Verlaine ; Edmond Picard | B | She wrote desperate love letters to her French teacher after returning to England. | Hidden Belgium: The Brussels school that shaped the Brontës | https://brusselstimes.com/214734/hidden-belgium-the-brussels-school-that-shaped-the-brontes
+This week in Brussels | Which online marketplace agreed to change its practices to comply with EU consumer law, according to the Commission on 26 November? | Temu ; Zalando ; Vinted ; Amazon | A | The Commission said the practices at issue could mislead consumers or unduly influence their purchasing decisions. | EU crackdown prompts Temu to reform tactics amid consumer law violations | https://www.brusselstimes.com/eu-affairs/2424944/eu-crackdown-prompts-temu-to-reform-tactics-amid-consumer-law-violations/
+Local life | The street named after both Edmond Picard and Andrée Geulen lies across which two communes? | Etterbeek and Ixelles ; Ixelles and Uccle ; Uccle and Forest ; Saint-Gilles and Anderlecht | B | It has four names (two French, two Dutch), two mayors and two sets of street signs. | Hidden Belgium: Rue Andrée Geulen | https://www.brusselstimes.com/art-culture/2206157/hidden-belgium-rue-andree-geulen/
+The bubble | The Czech President delayed signing the Lisbon Treaty until he got a guarantee about which 1945 decrees? | The Potsdam decrees ; The Beneš decrees ; The Yalta decrees ; The Marshall decrees | B | He signed on 3 November 2009, which cleared the way for entry into force on 1 December. | |
+This week in Brussels | After meeting the King on 23 November, PM Bart De Wever set a deadline for a 2027 budget deal. When is it? | 15 December ; Christmas Day ; The end of the year ; The end of January | C | He warned that without a deal by then, the government would effectively be unable to govern and would come to an end. | No budget deal, no government: De Wever issues year-end ultimatum | https://www.brusselstimes.com/brussels-2/2419381/no-budget-deal-no-government-de-wever-issues-year-end-ultimatum/
+`;
+/* ===== END OF THE PART TO EDIT ===== */
+var Q=DATA.split("\n").map(function(l){return l.trim();}).filter(function(l){return l&&l.charAt(0)!=="#";}).map(function(l){
+var p=l.split("|").map(function(s){return s.trim();});
+return {c:p[0],q:p[1],o:p[2].split(";").map(function(s){return s.trim();}),a:"ABCD".indexOf(p[3].toUpperCase()),f:p[4]||"",t:p[5]||"",u:p[6]||""};
+});
+var T=Q.length,i=0,res=[];
+function el(t,c,x){var e=document.createElement(t);if(c){e.className="btq-"+c;}if(x!=null){e.textContent=x;}return e;}
+function dots(){var d=el("div","dots");for(var k=0;k<T;k++){d.appendChild(el("i",k<res.length?(res[k]?"ok":"no"):(k===i?"on":"")));}return d;}
+function link(q,cls){var a=document.createElement("a");a.href=q.u;a.target="_blank";a.rel="noopener";a.textContent=cls==="src"?"Read the Brussels Times story →":q.t;return a;}
+function start(){i=0;res=[];ask();}
+function ask(){
+var q=Q[i],c=el("div","card");root.replaceChildren(c);
+c.appendChild(dots());
+c.appendChild(el("div","slot","Question "+(i+1)+" of "+T));
+c.appendChild(el("div","chip",q.c));
+c.appendChild(el("div","q",q.q));
+var box=el("div");c.appendChild(box);
+q.o.forEach(function(t,k){var b=el("button","opt",t);b.type="button";b.onclick=function(){answer(k,box,c);};box.appendChild(b);});
+}
+function answer(k,box,c){
+var q=Q[i],ok=k===q.a;res.push(ok);
+Array.prototype.forEach.call(box.children,function(b,n){b.disabled=true;if(n===q.a){b.classList.add("ok");}else if(n===k){b.classList.add("no");}});
+c.replaceChild(dots(),c.firstChild);
+c.appendChild(el("div","fun",(ok?"Correct! ":"Not quite. ")+q.f));
+if(q.u){var s=el("div","src");s.appendChild(link(q,"src"));c.appendChild(s);}
+var n=el("button","btn",i<T-1?"Next question":"See my result");n.type="button";
+n.onclick=function(){i++;if(i<T){ask();}else{done();}};c.appendChild(n);
+}
+function done(){
+var sc=res.filter(Boolean).length,r=sc/T;
+var v=r<=0.25?"Stick to the frites":r<=0.5?"Ça va":r<=0.75?"Promising transplant":r<1?"Brussels insider":"Front-page material";
+var sq=res.map(function(x){return x?"🟥":"⬜";}).join("");
+var txt="The Brussels Times Weekly Quiz "+sc+"/"+T+"\n"+sq+"\n"+v;
+var c=el("div","card");root.replaceChildren(c);
+c.appendChild(el("div","slot","Your result"));
+c.appendChild(el("div","score",sc+"/"+T));
+c.appendChild(el("div","sq",sq));
+c.appendChild(el("div","verdict",v));
+var cats=[];Q.forEach(function(q){if(cats.indexOf(q.c)<0){cats.push(q.c);}});
+cats.forEach(function(cat){var t=0,g=0;Q.forEach(function(q,k){if(q.c===cat){t++;if(res[k]){g++;}}});var row=el("div","row");row.appendChild(el("span",null,cat));row.appendChild(el("span",null,g+"/"+t));c.appendChild(row);});
+var withLinks=Q.filter(function(q){return q.u;});
+if(withLinks.length){var m=el("div","more");m.appendChild(el("div","slot","Read more in the Brussels Times"));withLinks.forEach(function(q){m.appendChild(link(q,"more"));});c.appendChild(m);}
+var sh=el("button","btn","Share my score"),tt=el("div","toast","");sh.type="button";
+sh.onclick=function(){
+if(navigator.share){navigator.share({text:txt}).catch(function(){});}
+else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){tt.textContent="Copied! Paste it anywhere.";},function(){tt.textContent=txt;});}
+else{tt.textContent=txt;}
+};
+c.appendChild(sh);c.appendChild(tt);
+var again=el("button","btn alt","Play again");again.type="button";again.onclick=start;c.appendChild(again);
+}
+start();
+})();
+</script>
