@@ -1,7 +1,1 @@
-<iframe id="btq-frame" src="https://YOUR-USERNAME.github.io/YOUR-REPOSITORY-NAME/?quiz=2026-11-23" title="The Brussels Times Weekly Quiz" style="width:100%;height:1100px;border:0" scrolling="no" loading="lazy" allow="web-share; clipboard-write"></iframe>
-<script>
-window.addEventListener("message",function(e){
-  if(e.origin!=="https://YOUR-USERNAME.github.io"){return;}
-  if(e.data&&e.data.btqHeight){document.getElementById("btq-frame").style.height=e.data.btqHeight+"px";}
-});
-</script>
+<script src="https://achituc.github.io/Quiz-Test/quiz.js" data-quiz="2026-11-23"></script>

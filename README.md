@@ -3,7 +3,8 @@
 A quiz page that WordPress posts show inside a frame. Each week's questions live in their own text file, so every article keeps showing its own quiz.
 
 ## Files
-- `index.html`: the quiz itself. You never need to edit this.
+- `quiz.js`: the quiz itself, shown directly inside the article. You never need to edit this.
+- `index.html`: the same quiz as a standalone page, useful for testing. You never need to edit this.
 - `quizzes/`: one text file per week, named after the week, for example `2026-11-23.txt`.
 - `wordpress-embed.txt`: the line of code to paste into a WordPress post.
 
@@ -15,7 +16,7 @@ A quiz page that WordPress posts show inside a frame. Each week's questions live
 ## Each week
 1. On GitHub, open the `quizzes` folder, click **Add file**, then **Create new file**.
 2. Name it `quizzes/2026-12-07.txt` (use the week's start date). Copy the text of last week's file into it and replace the questions and the `WEEK:` line. Click **Commit changes**.
-3. In the new WordPress post, add a **Custom HTML** block with the code from `wordpress-embed.txt`, replacing `YOUR-USERNAME` (in two places), `YOUR-REPOSITORY-NAME` and the date at the end (`?quiz=2026-12-07`) so it matches the new file. The small script in that code makes the frame grow and shrink to fit each question, so nothing is cut off.
+3. In the new WordPress post, add a **Custom HTML** block and paste the one line from `wordpress-embed.txt`, changing the date in `data-quiz="..."` to match the new file (for example `data-quiz="2026-12-07"`). The quiz appears directly in the article.
 
 Old articles keep pointing at their own file, so their quizzes never change.
 
