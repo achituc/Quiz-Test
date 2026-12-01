@@ -19,9 +19,14 @@ var CSS=`
 :host{display:block}
 *{box-sizing:border-box}
 .wrap{max-width:640px;margin:1.5em auto;color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
---red:#c8102e;--ink:#161616;--card:#faf8f5;--line:#d9d4cc;--ok:#1e8e4e;--okbg:#e6f4ec;--bad:#c8102e;--badbg:#fbe9ec}
+--red:#862623;--ink:#161616;--card:#faf8f5;--line:#d9d4cc;--ok:#1e8e4e;--okbg:#e6f4ec;--bad:#862623;--badbg:#fbe9ec}
 @media (prefers-color-scheme:dark){.wrap{--red:#ff4d5e;--ink:#f3f0eb;--card:#1f1f1f;--line:#3a3733;--ok:#4cc27f;--okbg:#14291e;--bad:#ff6b79;--badbg:#341a1e}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.banner{background:#862623;color:#fff;text-align:center;font:700 13px/1 Georgia,serif;letter-spacing:.18em;text-transform:uppercase;padding:12px;border-radius:10px}
+.title{font:800 clamp(28px,8vw,40px)/1.05 Georgia,"Times New Roman",serif;margin:14px 0 6px;text-align:center}
+.title span{color:var(--red)}
+.tag{text-align:center;opacity:.7;margin:0 0 18px;line-height:1.25}
+.tag small{display:block;font-size:13px;margin-top:2px}
 .head{text-align:center;margin:0 0 12px}
 .head b{display:block;font:700 12px Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
 .head span{font-size:13px;opacity:.7}
@@ -53,6 +58,9 @@ var CSS=`
 `;
 var st=document.createElement("style");st.textContent=CSS;shadow.appendChild(st);
 var wrap=document.createElement("div");wrap.className="wrap";shadow.appendChild(wrap);
+var banner=document.createElement("div");banner.className="banner";banner.textContent="The Brussels Times";wrap.appendChild(banner);
+var title=document.createElement("h1");title.className="title";title.appendChild(document.createTextNode("Weekly "));var tsp=document.createElement("span");tsp.textContent="Quiz";title.appendChild(tsp);wrap.appendChild(title);
+var tag=document.createElement("p");tag.className="tag";tag.appendChild(document.createTextNode("The News, the city, and the EU"));var tagSmall=document.createElement("small");tag.appendChild(tagSmall);wrap.appendChild(tag);
 var root=document.createElement("div");wrap.appendChild(root);
 var cr=document.createElement("p");cr.className="credit";
 cr.innerHTML='The EU questions in this quiz are based on <em>The ABC of EU Law</em> (Publications Office of the European Union, March 2023), available at <a href="https://op.europa.eu/webpub/com/abc-of-eu-law/en/" target="_blank" rel="noopener">op.europa.eu</a>. © European Union, reused under the <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0</a> licence. Questions and explanations have been newly written and adapted by The Brussels Times. The European Union has not reviewed or endorsed this quiz.';
@@ -73,7 +81,14 @@ function parse(text){
   });
   T=Q.length;
 }
-function header(c){var h=el("div","head");h.appendChild(el("b",null,"The Brussels Times Weekly Quiz"));if(week){h.appendChild(el("span",null,week));}c.appendChild(h);}
+function header(c){}
+function setTag(){
+  var nw=["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve"];
+  var n=T<nw.length?nw[T]:String(T);
+  var line=n+" "+(T===1?"question":"questions")+(week?", "+week.charAt(0).toLowerCase()+week.slice(1):"");
+  if(!/[.!?]$/.test(line)){line+=".";}
+  tagSmall.textContent=line;
+}
 function warn(c){warnings.forEach(function(w){c.appendChild(el("div","warn",w));});}
 function dots(){var d=el("div","dots");for(var k=0;k<T;k++){d.appendChild(el("i",k<res.length?(res[k]?"ok":"no"):(k===i?"on":"")));}return d;}
 function link(q,short){var a=document.createElement("a");a.href=q.u;a.target="_blank";a.rel="noopener";a.textContent=short?"Read the Brussels Times story →":q.t||q.u;return a;}
@@ -124,7 +139,7 @@ function msg(t){root.replaceChildren(el("div","card",t));}
 if(!/^[A-Za-z0-9_-]+$/.test(name)){msg("No quiz selected. The embed code needs data-quiz=\"2026-11-23\" (the name of a file in the quizzes folder).");return;}
 msg("Loading the quiz…");
 fetch(base+"quizzes/"+name+".txt?v="+Date.now()).then(function(r){if(!r.ok){throw new Error("not found");}return r.text();}).then(function(t){
-  parse(t);
+  parse(t);setTag();
   if(!T){msg("No questions were found in this quiz file.");return;}
   start();
 }).catch(function(){msg("This quiz could not be loaded. Please try again later.");});
