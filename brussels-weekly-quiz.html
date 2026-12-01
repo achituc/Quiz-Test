@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Brussels Times Weekly Quiz</title>
+<style>
+:root{--red:#c8102e;--ink:#161616;--paper:#faf8f5;--card:#fff;--line:#e4dfd8;--mute:#6b665f;--ok:#1e8e4e;--bad:#c8102e;--okbg:#e6f4ec;--badbg:#fbe9ec;--blue:#3a5a9b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff4d5e;--ink:#f3f0eb;--paper:#141414;--card:#1f1f1f;--line:#33302c;--mute:#a09a92;--ok:#4cc27f;--bad:#ff6b79;--okbg:#14291e;--badbg:#341a1e;--blue:#7da2e8}}
+:root[data-theme="dark"]{--red:#ff4d5e;--ink:#f3f0eb;--paper:#141414;--card:#1f1f1f;--line:#33302c;--mute:#a09a92;--ok:#4cc27f;--bad:#ff6b79;--okbg:#14291e;--badbg:#341a1e;--blue:#7da2e8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.brand{background:var(--red);color:#fff;text-align:center;font:700 13px/1 Georgia,serif;letter-spacing:.18em;text-transform:uppercase;padding:12px}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font:800 clamp(28px,8vw,40px)/1.05 Georgia,"Times New Roman",serif;margin:8px 0 6px;text-align:center}
+h1 span{color:var(--red)}
+.tag{text-align:center;color:var(--mute);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 2px 0 var(--line)}
+.dots{display:flex;gap:5px;margin-bottom:14px}
+.dots i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.dots i.on{background:var(--red)}.dots i.ok{background:var(--ok)}.dots i.no{background:var(--bad)}
+.slot{font:700 12px/1 system-ui;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.chip{display:inline-block;font:700 11px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--blue);color:var(--blue);border-radius:20px;padding:4px 8px;margin-bottom:10px}
+.q{font:700 21px/1.25 Georgia,serif;margin:0 0 16px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--red)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.no{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fun{margin:12px 0 0;padding:12px;border-left:4px solid var(--red);background:var(--paper);border-radius:4px;font-size:15px}
+.src{font-size:12px;color:var(--mute);margin:6px 0 0}
+.src a{color:var(--red);font-weight:700;font-size:14px;display:inline-block;margin-top:6px}
+.btn{font:700 16px system-ui;background:var(--red);color:#fff;border:0;border-radius:10px;padding:13px 20px;cursor:pointer;width:100%;margin-top:14px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.score{font:800 64px/1 Georgia,serif;text-align:center;margin:4px 0}
+.sq{font-size:26px;text-align:center;letter-spacing:3px}
+.verdict{font:700 22px Georgia,serif;text-align:center;margin:10px 0 14px}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.note{margin-top:22px;text-align:center;color:var(--mute);font-size:13px}
+.toast{text-align:center;color:var(--ok);margin-top:8px;font-size:14px;min-height:20px}
+</style>
+</head>
+<body>
+<div class="brand">The Brussels Times · Weekly Quiz</div>
+<main>
+<h1>This week in <span>Brussels</span></h1>
+<p class="tag">News, the EU and the city itself. Eight questions, week of 23 to 29 November 2026.</p>
+<div id="app"></div>
+<p class="note">Questions from the Brussels Times newsroom and editors. Prototype for review.</p>
+</main>
+<script>
+var N="This week in Brussels",E="The bubble",L="Local life";
+// c = category, a = index of correct option, s = source credit (news only)
+var Q=[
+{c:L,q:"Which cartoonist, born in Etterbeek, created Tintin?",o:["Peyo","Hergé","Morris","Franquin"],a:1,f:"Georges Remi, known as Hergé, was born in Etterbeek in 1907."},
+{c:N,q:"After meeting the King on 23 November, PM Bart De Wever set a deadline for a 2027 budget deal. When is it?",o:["15 December","Christmas Day","The end of the year","The end of January"],a:2,f:"He warned that without a deal by then, the government would effectively be unable to govern and would come to an end.",s:"Brussels Times / Reuters, 23 Nov 2026",u:"https://www.brusselstimes.com/brussels-2/2419381/no-budget-deal-no-government-de-wever-issues-year-end-ultimatum/"},
+{c:E,q:"In 1965, Belgium’s Paul-Henri Spaak signed a treaty in Brussels. What did it do?",o:["Created the euro","Merged the executives of the three Communities into one Council and one Commission","Admitted Denmark, Ireland and the UK","Founded NATO"],a:1,f:"This is the origin of the single Council and Commission we know today."},
+{c:N,q:"The national strike on 23 November was which one against this government’s austerity measures?",o:["The 5th","The 8th","The 11th","The 20th"],a:2,f:"Belgium’s travel sector described it as the ‘11th strike in 11 months’, with airports brought to a standstill.",s:"Brussels Times, 23 Nov 2026; Skift, 23 Nov 2026",u:"https://www.brusselstimes.com/belgium/2416819/national-strike-no-flights-at-belgian-airports-only-two-metro-lines-running-in-brussels-tbtb/"},
+{c:E,q:"The 2001 Laeken Declaration, adopted in a Brussels suburb, opened the road to what?",o:["The euro","Schengen","A European constitution","Enlargement to the east"],a:2,f:"Leaders pledged to make the EU more democratic, transparent and effective."},
+{c:L,q:"In which region is Brussels Airport located?",o:["Brussels-Capital Region","Wallonia","Flanders","Federal territory"],a:2,f:"It is in Zaventem, in Flemish Brabant, just outside the Brussels region."},
+{c:N,q:"Which online marketplace agreed to change its practices to comply with EU consumer law, according to the Commission on 26 November?",o:["Temu","Zalando","Vinted","Amazon"],a:0,f:"The Commission said the practices at issue could mislead consumers or unduly influence their purchasing decisions.",s:"Korea Times (Reuters), 26 Nov 2026; Brussels Times",u:"https://www.brusselstimes.com/eu-affairs/2424944/eu-crackdown-prompts-temu-to-reform-tactics-amid-consumer-law-violations/"},
+{c:E,q:"The European Court of Human Rights in Strasbourg belongs to which organisation?",o:["The European Union","NATO","The Council of Europe","The OSCE"],a:2,f:"A common mix-up, since the EU’s own court sits in Luxembourg."}
+];
+var app=document.getElementById("app"),i,res,T=Q.length;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function dots(){var d=el("div","dots");for(var k=0;k<T;k++)d.appendChild(el("i",k<res.length?(res[k]?"ok":"no"):k===i?"on":""));return d}
+function start(){i=0;res=[];question()}
+function question(){
+  var q=Q[i],c=el("div","card");app.replaceChildren(c);
+  c.appendChild(dots());
+  c.appendChild(el("div","slot","Question "+(i+1)+" of "+T));
+  c.appendChild(el("div","chip",q.c));
+  c.appendChild(el("h2","q",q.q));
+  var box=el("div");c.appendChild(box);
+  q.o.forEach(function(t,k){var b=el("button","opt",t);b.onclick=function(){answer(k,box,c)};box.appendChild(b)});
+}
+function answer(k,box,c){
+  var q=Q[i],ok=k===q.a;res.push(ok);
+  Array.prototype.forEach.call(box.children,function(b,n){b.disabled=true;if(n===q.a)b.classList.add("ok");else if(n===k)b.classList.add("no")});
+  c.replaceChild(dots(),c.firstChild);
+  c.appendChild(el("p","fun",(ok?"Correct! ":"Not quite. ")+q.f));
+  if(q.s){var sp=el("p","src","Source: "+q.s);if(q.u){var ln=el("a",null,"Read the Brussels Times story →");ln.href=q.u;ln.target="_blank";ln.rel="noopener";sp.appendChild(document.createElement("br"));sp.appendChild(ln)}c.appendChild(sp)}
+  var n=el("button","btn",i<T-1?"Next question":"See my result");
+  n.onclick=function(){i++;if(i<T)question();else result()};c.appendChild(n);
+}
+function result(){
+  var sc=res.filter(Boolean).length;
+  var v=sc<=2?"Stick to the frites":sc<=4?"Promising newcomer":sc<=6?"Proper Bruxellois":sc===7?"Almost a perfect score":"Front-page material";
+  var sq=res.map(function(r){return r?"🟥":"⬜"}).join("");
+  var txt="Brussels Times Weekly Quiz "+sc+"/"+T+"\n"+sq+"\n"+v;
+  var c=el("div","card");app.replaceChildren(c);
+  c.appendChild(el("div","slot","Your result"));
+  c.appendChild(el("div","score",sc+"/"+T));
+  c.appendChild(el("div","sq",sq));
+  c.appendChild(el("div","verdict",v));
+  [N,E,L].forEach(function(cat){
+    var t=0,g=0;Q.forEach(function(q,k){if(q.c===cat){t++;if(res[k])g++}});
+    var r=el("div","row");r.appendChild(el("span",null,cat));r.appendChild(el("span",null,g+"/"+t));c.appendChild(r);
+  });
+  var sh=el("button","btn","Share my score"),tt=el("div","toast","");
+  sh.onclick=function(){
+    if(navigator.share){navigator.share({text:txt}).catch(function(){})}
+    else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){tt.textContent="Copied! Paste it anywhere."},function(){tt.textContent=txt})}
+    else tt.textContent=txt;
+  };
+  c.appendChild(sh);c.appendChild(tt);
+  var again=el("button","btn alt","Play again");again.onclick=start;c.appendChild(again);
+}
+start();
+</script>
+</body>
+</html>
