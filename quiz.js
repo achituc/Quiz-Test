@@ -63,7 +63,7 @@ var title=document.createElement("h1");title.className="title";title.appendChild
 var tag=document.createElement("p");tag.className="tag";tag.appendChild(document.createTextNode("The News, the city, and the EU"));var tagSmall=document.createElement("small");tag.appendChild(tagSmall);wrap.appendChild(tag);
 var root=document.createElement("div");wrap.appendChild(root);
 var cr=document.createElement("p");cr.className="credit";
-cr.innerHTML='The EU questions in this quiz are based on <em>The ABC of EU Law</em> (Publications Office of the European Union, March 2023), available at <a href="https://op.europa.eu/webpub/com/abc-of-eu-law/en/" target="_blank" rel="noopener">op.europa.eu</a>. © European Union, reused under the <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0</a> licence. Questions and explanations have been newly written and adapted by The Brussels Times. The European Union has not reviewed or endorsed this quiz.';
+cr.innerHTML='The EU questions in this quiz are based on <em>The ABC of EU Law</em> (Publications Office of the European Union, March 2023), available at <a href="https://op.europa.eu/webpub/com/abc-of-eu-law/en/" target="_blank" rel="noopener">op.europa.eu</a>. © European Union, reused under the <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0</a> licence.;
 wrap.appendChild(cr);
 
 var Q=[],T=0,i=0,res=[],week="",warnings=[];
