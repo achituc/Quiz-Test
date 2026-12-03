@@ -43,6 +43,7 @@ body{color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,s
 .more{margin-top:16px;padding-top:10px;border-top:1px solid var(--line)}
 .more a{display:block;margin:8px 0;font-size:15px}
 .toast{text-align:center;color:var(--ok);font-size:14px;min-height:20px;margin-top:8px}
+.next{text-align:center;font:700 17px Georgia,serif;color:var(--red);margin:16px 0 2px}
 .credit{font-size:12px;opacity:.7;margin:14px 2px 0}
 .credit a{color:inherit}
 .warn{background:var(--badbg);border:1px solid var(--bad);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px}
@@ -151,7 +152,7 @@ function done(){
     else{copy();}
   };
   c.appendChild(sh);c.appendChild(tt);
-  var again=el("button","btn alt","Play again");again.type="button";again.onclick=start;c.appendChild(again);
+  var again=el("button","btn alt","Play again");again.type="button";again.onclick=start;c.appendChild(again);c.appendChild(el("p","next","See you next week for a new quiz!"));
 }
 function sendHeight(){try{parent.postMessage({btqHeight:Math.ceil(document.body.offsetHeight)+8},"*");}catch(e){}}
 if(window.ResizeObserver){new ResizeObserver(sendHeight).observe(document.body);}
