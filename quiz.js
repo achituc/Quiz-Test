@@ -63,7 +63,7 @@ var title=document.createElement("h1");title.className="title";title.appendChild
 var tag=document.createElement("p");tag.className="tag";tag.appendChild(document.createTextNode("The News, the city, and the EU"));var tagSmall=document.createElement("small");tag.appendChild(tagSmall);wrap.appendChild(tag);
 var root=document.createElement("div");wrap.appendChild(root);
 var cr=document.createElement("p");cr.className="credit";
-cr.innerHTML='The EU questions in this quiz are based on <em>The ABC of EU Law</em> (Publications Office of the European Union, March 2023), available at <a href="https://op.europa.eu/webpub/com/abc-of-eu-law/en/" target="_blank" rel="noopener">op.europa.eu</a>. © European Union, reused under the <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0</a> licence.;
+cr.innerHTML='The EU questions in this quiz are based on <em>The ABC of EU Law</em> (Publications Office of the European Union, March 2023), available at <a href="https://op.europa.eu/webpub/com/abc-of-eu-law/en/" target="_blank" rel="noopener">op.europa.eu</a>. © European Union, reused under the <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0</a> licence.';
 wrap.appendChild(cr);
 
 var Q=[],T=0,i=0,res=[],week="",warnings=[];
@@ -128,9 +128,18 @@ function done(){
   if(wl.length){var m=el("div","more");m.appendChild(el("div","slot","Read more in the Brussels Times"));wl.forEach(function(q){m.appendChild(link(q,false));});c.appendChild(m);}
   var sh=el("button","btn","Share my score"),tt=el("div","toast","");sh.type="button";
   sh.onclick=function(){
-    if(navigator.share){navigator.share({text:txt}).catch(function(){});}
-    else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){tt.textContent="Copied! Paste it anywhere.";},function(){tt.textContent=txt;});}
-    else{tt.textContent=txt;}
+    function fallback(){
+      var ok=false;
+      try{var ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,99999);ok=document.execCommand("copy");document.body.removeChild(ta);}catch(e){ok=false;}
+      tt.textContent=ok?"Copied! Paste it anywhere.":txt;
+    }
+    function copy(){
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){tt.textContent="Copied! Paste it anywhere.";},fallback);}
+      else{fallback();}
+    }
+    tt.textContent="";
+    if(navigator.share){navigator.share({text:txt}).catch(function(e){if(!e||e.name!=="AbortError"){copy();}});}
+    else{copy();}
   };
   c.appendChild(sh);c.appendChild(tt);
   var again=el("button","btn alt","Play again");again.type="button";again.onclick=start;c.appendChild(again);
