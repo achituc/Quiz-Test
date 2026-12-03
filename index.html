@@ -119,9 +119,18 @@ function done(){
   if(wl.length){var m=el("div","more");m.appendChild(el("div","slot","Read more in the Brussels Times"));wl.forEach(function(q){m.appendChild(link(q,false));});c.appendChild(m);}
   var sh=el("button","btn","Share my score"),tt=el("div","toast","");sh.type="button";
   sh.onclick=function(){
-    if(navigator.share){navigator.share({text:txt}).catch(function(){});}
-    else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){tt.textContent="Copied! Paste it anywhere.";},function(){tt.textContent=txt;});}
-    else{tt.textContent=txt;}
+    function fallback(){
+      var ok=false;
+      try{var ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,99999);ok=document.execCommand("copy");document.body.removeChild(ta);}catch(e){ok=false;}
+      tt.textContent=ok?"Copied! Paste it anywhere.":txt;
+    }
+    function copy(){
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){tt.textContent="Copied! Paste it anywhere.";},fallback);}
+      else{fallback();}
+    }
+    tt.textContent="";
+    if(navigator.share){navigator.share({text:txt}).catch(function(e){if(!e||e.name!=="AbortError"){copy();}});}
+    else{copy();}
   };
   c.appendChild(sh);c.appendChild(tt);
   var again=el("button","btn alt","Play again");again.type="button";again.onclick=start;c.appendChild(again);
