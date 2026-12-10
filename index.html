@@ -152,7 +152,6 @@ function answer(k,box,c){
   Array.prototype.forEach.call(box.children,function(b,n){b.disabled=true;if(n===q.a){b.classList.add("ok");}else if(n===k){b.classList.add("no");}});
   var old=c.querySelector(".dots");c.replaceChild(dots(),old);
   c.appendChild(el("div","fun",(ok?"Correct! ":"Not quite. ")+q.f));
-  if(q.u){var s=el("div","src");s.appendChild(link(q,true));c.appendChild(s);}
   var n=el("button","btn",i<T-1?"Next question":"See my result");n.type="button";
   n.onclick=function(){i++;if(i<T){ask();}else{done();}};c.appendChild(n);
 }
@@ -169,7 +168,7 @@ function done(){
   c.appendChild(el("div","verdict",v));
   var cats=[];Q.forEach(function(q){if(cats.indexOf(q.c)<0){cats.push(q.c);}});
   cats.forEach(function(cat){var t=0,g=0;Q.forEach(function(q,k){if(q.c===cat){t++;if(res[k]){g++;}}});var row=el("div","row");row.appendChild(el("span",null,cat));row.appendChild(el("span",null,g+"/"+t));c.appendChild(row);});
-  var wl=Q.filter(function(q){return q.u;});
+  var wl=Q.filter(function(q){return q.u&&/^https?:\/\/(www\.)?brusselstimes\.com\//i.test(q.u);});
   if(wl.length){var m=el("div","more");m.appendChild(el("div","slot","Read more in the Brussels Times"));wl.forEach(function(q){m.appendChild(link(q,false));});c.appendChild(m);}
   var sh=el("button","btn","Share my score"),tt=el("div","toast","");sh.type="button";
   sh.onclick=function(){
