@@ -5,6 +5,9 @@
 <meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Brussels Times Weekly Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--red:#862623;--ink:#161616;--card:#ffffff;--line:#d9d4cc;--ok:#1e8e4e;--okbg:#e6f4ec;--bad:#862623;--badbg:#fbe9ec}
 *{box-sizing:border-box}
@@ -13,20 +16,20 @@ html,body{margin:0;background:transparent}
 body{color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:4px}
 #quiz{max-width:640px;margin:0 auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.banner{background:#862623;color:#fff;text-align:center;font:700 13px/1 Georgia,serif;letter-spacing:.18em;text-transform:uppercase;padding:12px;border-radius:10px}
-.title{font:800 clamp(28px,8vw,40px)/1.05 Georgia,"Times New Roman",serif;margin:14px 0 6px;text-align:center}
+.banner{background:#862623;color:#fff;text-align:center;font:700 13px/1 Lora,Georgia,serif;letter-spacing:.18em;text-transform:uppercase;padding:12px;border-radius:10px}
+.title{font:800 clamp(28px,8vw,40px)/1.05 Lora,Georgia,"Times New Roman",serif;margin:14px 0 6px;text-align:center}
 .title span{color:var(--red)}
 .tag{text-align:center;opacity:.7;margin:0 0 18px;line-height:1.25}
 .tag small{display:block;font-size:13px;margin-top:2px}
 .head{text-align:center;margin:0 0 12px}
-.head b{display:block;font:700 12px Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.head b{display:block;font:700 12px Lora,Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
 .head span{font-size:13px;opacity:.7}
 .dots{display:flex;gap:5px;margin-bottom:14px}
 .dots i{flex:1;height:6px;border-radius:3px;background:var(--line)}
 .dots i.on{background:var(--red)}.dots i.ok{background:var(--ok)}.dots i.no{background:var(--bad)}
 .slot{font:700 12px system-ui;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
 .chip{display:inline-block;font:700 11px system-ui;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;border-radius:20px;padding:4px 9px;margin-bottom:10px;opacity:.75}
-.q{font:700 21px/1.3 Georgia,serif;margin:0 0 16px}
+.q{font:700 21px/1.3 Lora,Georgia,serif;margin:0 0 16px}
 .opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 10px;cursor:pointer}
 .opt:hover:not(:disabled){border-color:var(--red)}
 .opt:disabled{cursor:default}
@@ -36,14 +39,14 @@ body{color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,s
 .src a,.more a{color:var(--red);font-weight:700;text-decoration:none}
 .btn{display:block;width:100%;text-align:center;font:700 16px system-ui;background:var(--red);color:#fff;border:0;border-radius:10px;padding:13px 20px;margin-top:14px;cursor:pointer}
 .btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
-.score{font:800 60px/1 Georgia,serif;text-align:center;margin:4px 0}
+.score{font:800 60px/1 Lora,Georgia,serif;text-align:center;margin:4px 0}
 .sq{font-size:26px;text-align:center;letter-spacing:3px}
-.verdict{font:700 22px Georgia,serif;text-align:center;margin:10px 0 14px}
+.verdict{font:700 22px Lora,Georgia,serif;text-align:center;margin:10px 0 14px}
 .row{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
 .more{margin-top:16px;padding-top:10px;border-top:1px solid var(--line)}
 .more a{display:block;margin:8px 0;font-size:15px}
 .toast{text-align:center;color:var(--ok);font-size:14px;min-height:20px;margin-top:8px}
-.next{text-align:center;font:700 17px Georgia,serif;color:var(--red);margin:16px 0 2px}
+.next{text-align:center;font:700 17px Lora,Georgia,serif;color:var(--red);margin:16px 0 2px}
 .credit{font-size:12px;opacity:.7;margin:14px 2px 0}
 .credit a{color:inherit}
 .warn{background:var(--badbg);border:1px solid var(--bad);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px}
@@ -66,7 +69,7 @@ body{font-size:16px;padding:2px}
 }
 
 .banner b{font-weight:700;opacity:.85;margin-left:8px;padding-left:10px;border-left:1px solid rgba(255,255,255,.45)}
-.title{margin:12px 0 4px}.tag{margin:0 0 12px;font-size:15px;line-height:1.25}.tag small{display:block;font-size:13px;margin-top:2px}
+.tag{margin:9px 0 11px;font-size:13px}
 .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
 .meta .slot,.meta .chip{margin:0}
 .dots{margin-bottom:10px}
@@ -76,12 +79,13 @@ body{font-size:16px;padding:2px}
 .src{margin:6px 0 0}
 .btn{margin-top:10px;padding:12px 18px}
 .card{padding:16px}
-.banner{padding:12px;font-size:13px}
+.banner{padding:21px 12px;font-size:15px}
 @media (max-width:560px){
 body{font-size:15px}
-.banner{padding:9px 6px;font-size:12px;letter-spacing:.16em}
+.banner{padding:18px 6px;font-size:12.5px;letter-spacing:.14em}
 .banner b{margin-left:6px;padding-left:8px}
-.title{font-size:clamp(25px,7.5vw,31px);margin:8px 0 3px}.tag{margin:0 0 9px;font-size:14px}.tag small{font-size:12px;margin-top:1px}
+.banner b{margin-left:6px;padding-left:8px}
+.tag{margin:8px 0 9px;font-size:12.5px}
 .card{padding:12px}
 .dots{margin-bottom:8px}.dots i{height:5px}
 .meta{margin-bottom:6px}
@@ -91,31 +95,13 @@ body{font-size:15px}
 .src{margin:5px 0 0;font-size:13px}
 .btn{padding:10px 14px;margin-top:8px;font-size:15px}
 }
-
-/* ultra-compact header: keeps banner + Weekly Quiz title + tagline */
-.banner{padding:6px 8px!important;font-size:11px!important;letter-spacing:.16em}
-.title{font-size:clamp(23px,6.6vw,27px)!important;margin:5px 0 1px!important;line-height:1}
-.tag{margin:0 0 6px!important;font-size:12.5px!important;line-height:1.2}
-.tag small{display:inline!important;font-size:12.5px!important;margin:0!important}
-.tag small::before{content:" \00b7 "}
-@media (max-width:560px){
-.tag{font-size:12px!important}.tag small{font-size:12px!important;display:block!important}.tag small::before{content:""}
-.card{padding:11px!important}
-.dots{margin-bottom:6px!important}
-.meta{margin-bottom:5px!important}
-.q{font-size:17px!important;margin:0 0 7px!important}
-.opt{padding:7px 10px!important;margin:0 0 5px!important;font-size:14px!important}
-.fun{padding:7px 9px!important;margin:5px 0 0!important;font-size:13px!important}
-.src{margin:4px 0 0!important}
-.btn{padding:9px 12px!important;margin-top:7px!important}
-}
+.score .slash{font-family:Georgia,"Times New Roman",serif;font-weight:800}
 </style>
 </head>
 <body>
 <div style="max-width:640px;margin:0 auto">
-<div class="banner">The Brussels Times</div>
-<h1 class="title">Weekly <span>Quiz</span></h1>
-<p class="tag">The News, the city, and the EU<small id="tagline"></small></p>
+<div class="banner">The Brussels Times <b>Weekly Quiz</b></div>
+<p class="tag"><span id="tagline"></span></p>
 </div>
 <div id="quiz"><div class="card">Loading the quiz…</div></div>
 <p class="credit" style="max-width:640px;margin-left:auto;margin-right:auto">The EU questions in this quiz are based on <em>The ABC of EU Law</em> (Publications Office of the European Union, March 2023), available at <a href="https://op.europa.eu/webpub/com/abc-of-eu-law/en/" target="_blank" rel="noopener">op.europa.eu</a>. © European Union, reused under the <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0</a> licence.</p>
@@ -174,7 +160,7 @@ function done(){
   var c=el("div","card");root.replaceChildren(c);
   header(c);creditEl.style.display="";
   c.appendChild(el("div","slot","Your result"));
-  c.appendChild(el("div","score",sc+"/"+T));
+  var scd=el("div","score",sc);var sl=el("span","slash","/");scd.appendChild(sl);scd.appendChild(document.createTextNode(String(T)));c.appendChild(scd);
   c.appendChild(el("div","sq",sq));
   c.appendChild(el("div","verdict",v));
   var cats=[];Q.forEach(function(q){if(cats.indexOf(q.c)<0){cats.push(q.c);}});
