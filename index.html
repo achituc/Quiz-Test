@@ -64,6 +64,33 @@ body{font-size:16px;padding:2px}
 .row{padding:6px 0;font-size:14px}.more{margin-top:10px}.more a{margin:6px 0;font-size:14px}
 .credit{font-size:11px;margin:8px 2px 0}
 }
+
+.banner b{font-weight:700;opacity:.85;margin-left:8px;padding-left:10px;border-left:1px solid rgba(255,255,255,.45)}
+.title{margin:12px 0 4px}.tag{margin:0 0 12px;font-size:15px;line-height:1.25}.tag small{display:block;font-size:13px;margin-top:2px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.meta .slot,.meta .chip{margin:0}
+.dots{margin-bottom:10px}
+.q{font-size:20px;margin:0 0 12px}
+.opt{padding:10px 13px;margin:0 0 8px}
+.fun{margin:8px 0 0;padding:10px 12px;font-size:15px;line-height:1.38}
+.src{margin:6px 0 0}
+.btn{margin-top:10px;padding:12px 18px}
+.card{padding:16px}
+.banner{padding:12px;font-size:13px}
+@media (max-width:560px){
+body{font-size:15px}
+.banner{padding:9px 6px;font-size:12px;letter-spacing:.16em}
+.banner b{margin-left:6px;padding-left:8px}
+.title{font-size:clamp(25px,7.5vw,31px);margin:8px 0 3px}.tag{margin:0 0 9px;font-size:14px}.tag small{font-size:12px;margin-top:1px}
+.card{padding:12px}
+.dots{margin-bottom:8px}.dots i{height:5px}
+.meta{margin-bottom:6px}
+.q{font-size:17.5px;line-height:1.28;margin:0 0 8px}
+.opt{padding:8px 11px;margin:0 0 6px;font-size:14.5px;line-height:1.3;border-width:1.5px}
+.fun{padding:8px 10px;margin:6px 0 0;font-size:13.5px;line-height:1.35}
+.src{margin:5px 0 0;font-size:13px}
+.btn{padding:10px 14px;margin-top:8px;font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -76,7 +103,7 @@ body{font-size:16px;padding:2px}
 <p class="credit" style="max-width:640px;margin-left:auto;margin-right:auto">The EU questions in this quiz are based on <em>The ABC of EU Law</em> (Publications Office of the European Union, March 2023), available at <a href="https://op.europa.eu/webpub/com/abc-of-eu-law/en/" target="_blank" rel="noopener">op.europa.eu</a>. © European Union, reused under the <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0</a> licence.</p>
 <script>
 (function(){
-var root=document.getElementById("quiz"),Q=[],T=0,i=0,res=[],week="",warnings=[];
+var creditEl=document.querySelector(".credit"),root=document.getElementById("quiz"),Q=[],T=0,i=0,res=[],week="",warnings=[];
 function el(t,c,x){var e=document.createElement(t);if(c){e.className=c;}if(x!=null){e.textContent=x;}return e;}
 function parse(text){
   text.split("\n").forEach(function(raw,n){
@@ -106,8 +133,8 @@ function start(){i=0;res=[];ask();}
 function ask(){
   var q=Q[i],c=el("div","card");root.replaceChildren(c);
   header(c);warn(c);c.appendChild(dots());
-  c.appendChild(el("div","slot","Question "+(i+1)+" of "+T));
-  c.appendChild(el("div","chip",q.c));
+  var meta=el("div","meta");meta.appendChild(el("div","slot","Question "+(i+1)+" of "+T));meta.appendChild(el("div","chip",q.c));c.appendChild(meta);
+  creditEl.style.display="none";
   c.appendChild(el("div","q",q.q));
   var box=el("div");c.appendChild(box);
   q.o.forEach(function(t,k){var b=el("button","opt",t);b.type="button";b.onclick=function(){answer(k,box,c);};box.appendChild(b);});
@@ -127,7 +154,7 @@ function done(){
   var sq=res.map(function(x){return x?"🟥":"⬜";}).join("");
   var txt="The Brussels Times Weekly Quiz "+sc+"/"+T+"\n"+sq+"\n"+v;
   var c=el("div","card");root.replaceChildren(c);
-  header(c);
+  header(c);creditEl.style.display="";
   c.appendChild(el("div","slot","Your result"));
   c.appendChild(el("div","score",sc+"/"+T));
   c.appendChild(el("div","sq",sq));
